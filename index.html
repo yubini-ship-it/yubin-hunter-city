@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hunter City — Team Yuul</title><meta name="description" content="A third-person action RPG set in District 07. Explore the six powers, meet the dungeon bosses and read Team Yuul’s development journal.">
+<meta property="og:image" content="https://yubini-ship-it.github.io/yubin-hunter-city/city.jpg"><meta name="theme-color" content="#101116">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="journal.js"></script><script defer src="site.js"></script></head>
+<body><header><a class="brand" href="#home" aria-label="Hunter City"><img src="mark.svg" width="48" height="38" alt="">HUNTER CITY</a><nav><a href="#combat" data-ko="전투">Combat</a><a href="#hunts" data-ko="던전">Dungeons</a><a href="#log" data-ko="개발 일지">Dev journal</a></nav><button id="lang">한국어</button></header>
+<main><section id="home"><img class="key" src="city.jpg" alt="A hunter overlooking the moonlit Colosseum in District 07" fetchpriority="high">
+<div class="hero"><h1 aria-label="Hunter City"><svg viewBox="0 0 640 94" aria-hidden="true"><g transform="translate(16 2) skewX(-10)" fill="currentColor">
+<path d="M0 0H19V35H36V0H55V90H36V52H19V90H0ZM62 0H82V73H98V0H118V80L108 90H72L62 80ZM125 90V0H144L165 48V0H182V90H164L143 42V90ZM188 0H243V18H225V90H206V18H188ZM249 0H299V17H268V35H295V52H268V73H299V90H249Z"/>
+<path fill-rule="evenodd" d="M306 0H352L362 10V46L352 56L365 90H344L333 58H325V90H306ZM325 17V41H343V17Z"/>
+<path d="M399 0H436L446 10V32H426V17H409V73H426V57H446V80L436 90H399L389 80V10ZM453 0H473V90H453ZM480 0H534V18H517V90H497V18H480ZM539 0H560L571 36L583 0H604L581 56V90H561V56Z"/>
+<path fill="#ff532c" d="M593 72H613V90H593Z"/></g></svg></h1>
+<p data-ko="광산을 돌파하고, 결투에서 이겨라. 도시의 전광판에 네 이름이 뜬다.">Clear the mine. Win the duel. See your name above the city.</p>
+<button class="play" id="watch"><i></i><span data-ko="게임플레이">Watch gameplay</span> <small>0:26</small></button></div>
+<div class="credit"><span data-ko="07구 광장 · 콘셉트 아트">District 07 · Concept art</span><span>Team Yuul</span></div></section>
+<section class="block" id="combat"><div class="sect"><h2 data-ko="여섯 가지 능력">Six powers</h2><p data-ko="한 계열을 골라 검술과 두 가지 기술을 엮어 싸운다. 상대가 시전 자세를 잡는 순간, 파고들지 거리를 벌릴지 결정해야 한다.">Pick a discipline and weave two powers into your swordplay. When a rival starts a cast, do you close the gap or get out of reach?</p></div>
+<div id="skills"><div id="options"></div><figure><img id="skill" width="1280" height="720" src="1340.jpg" alt="Fire" loading="lazy"><figcaption id="move" aria-live="polite"></figcaption></figure></div></section>
+<section class="block" id="hunts"><div class="sect"><h2 data-ko="균열 너머">Beyond the rift</h2><p data-ko="광장의 균열을 통과해 무리를 쓰러뜨려라. 보스룸의 문을 열면 체력은 회복되지만 남은 물약은 그대로다.">Step through the rift and clear the pack. Opening the boss gate restores your health. You’ll have to make do with the potions you have left.</p></div><div id="dens"></div></section>
+<section class="return"><img src="2323.jpg" loading="lazy" alt="A hunter returning to the plaza on the red carpet"><div><h2 data-ko="승자의 귀환">The walk back</h2><p data-ko="콜로세움에선 던전 특성이 적용되지 않는다. 상대의 페이크를 읽고 패링 직후 반격하라. 광장에 돌아오면 도시 전광판 네 곳이 네 결투의 한순간을 비춘다.">Dungeon perks stay outside the Colosseum. Read the feint, time a parry and land your counter. Back in the plaza, four screens show a moment from your winning fight.</p><small data-ko="개발 중 · Windows PC · 오프라인 AI 대전">In development · Windows PC · Offline AI demo</small></div></section>
+<section id="log" class="block"><div class="sect"><h2 data-ko="개발 일지">Dev journal</h2><p data-ko="검투 프로토타입에서 헌터 시티까지. 당시의 실험과 변경을 코드 병합일(UTC) 기준으로 기록했다.">From the first arena prototype to Hunter City. These notes follow experiments as they happened, grouped by the day we merged the work (UTC).</p></div>
+<div id="filter"><button id="order" data-ko="처음부터 읽기">Read from the start</button><button id="expand" data-ko="모두 펼치기">Expand all</button></div><div id="entries"></div></section></main>
+<footer><span>© 2026 TEAM YUUL</span><a href="#home" data-ko="맨 위로">Back to top</a></footer>
+<dialog id="film"><button id="close" aria-label="Close">×</button><video controls playsinline preload="none" src="gameplay.mp4"></video></dialog></body></html>
+
