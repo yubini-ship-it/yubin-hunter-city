@@ -6,26 +6,41 @@ const powers=[
 [1547,'Earth','흙','Raise a wall to break a line of attack. Recall it when your ward is about to run out.','흙벽을 일으켜 공격 경로를 막는다. 보호 시간이 끝나기 직전에 벽을 거두면 효과가 길어진다.'],
 [1617,'Lightning','번개','Land the first hit to unlock a second strike. Pick a side to flank your rival before the window closes.','첫 타격이 적중하면 잠시 두 번째 공격이 열린다. 좌우 방향을 골라 상대의 옆을 노린다.'],
 [1719,'Telekinesis','염동력','Pull an opponent into sword range, then use the link to throw them to either side.','검이 닿는 거리까지 상대를 끌어당긴다. 연결이 남아 있을 때 원하는 옆 방향으로 던진다.']]
-const groups=[
-[11,14,'The first blade tests','첫 칼날 판정 실험'],
-[27,15,'A body behind the blade','검을 따라 움직이는 몸'],
-[31,15,'From arena to city','경기장에서 도시로'],
-[51,17,'Building District 07','07구의 첫 모습'],
-[69,17,'Three gates and a red carpet','세 던전과 레드카펫'],
-[81,17,'Inside a running strike','달리며 베는 순간'],
-[93,17,'A city that remembers','이름을 기억하는 도시'],
-[97,17,'Calling a bluff','페이크를 읽는 법'],
-[99,18,'One less menu before the duel','대결 앞에서 메뉴 하나를 덜어내다']]
-let ko=navigator.language.startsWith('ko'),asc=false,all=false,active=0
+let ko=navigator.language.startsWith('ko'),asc=false,active=0
 const t=(en,kr)=>ko?kr:en
 const flip=a=>asc?[...a]:[...a].reverse()
+const openChapters=new Set([chapters.at(-1)[0]])
+const openNotes=new Set()
+function expandLabel(){
+ $('#expand').textContent=openChapters.size===chapters.length?t('Collapse all','모두 접기'):t('Expand all','모두 펼치기')
+}
 function drawLog(){
  $('#order').textContent=asc?t('Newest first','최신순'):t('Read from the start','처음부터 읽기')
- $('#expand').textContent=all?t('Collapse all','모두 접기'):t('Expand all','모두 펼치기')
- $('#entries').innerHTML=flip(groups).map(([id,day,en,kr],i)=>{
- const entries=journal.filter(([n])=>groups.find(g=>n<=g[0])[0]===id)
- return '<details '+(all||i===0?'open':'')+'><summary><time datetime="2026-12-'+day+'">2026.12.'+day+'</time><strong>'+t(en,kr)+'</strong></summary>'+flip(entries).map(([pr,e,k])=>'<article><small>PR '+pr+'</small><p>'+t(e,k)+'</p></article>').join('')+'</details>'
- }).join('')
+ expandLabel()
+ const sections=chapters.map(([id,en,kr,english,korean],i)=>{
+  const entries=journal.filter(([n])=>n>(chapters[i-1]?.[0]??0)&&n<=id)
+  const section=document.createElement('details')
+  section.open=openChapters.has(id)
+  section.innerHTML='<summary><small>LOG / '+String(i+1).padStart(2,'0')+'</small><strong>'+t(en,kr)+'</strong></summary>'+
+    '<div class="story">'+t(english,korean).map(p=>'<p>'+p+'</p>').join('')+
+    '<button aria-controls="notes-'+id+'" aria-expanded="'+openNotes.has(id)+'">'+t('Change notes','세부 변경 기록')+' ('+entries.length+')</button></div>'+
+    '<div id="notes-'+id+'" '+(openNotes.has(id)?'':'hidden')+'>'+entries.map(([pr,e,k])=>'<article><small>PR '+pr+'</small><p>'+t(e,k)+'</p></article>').join('')+'</div>'
+  section.ontoggle=()=>{
+   if(!section.isConnected)return
+   if(section.open)openChapters.add(id)
+   else openChapters.delete(id)
+   expandLabel()
+  }
+  section.querySelector('button').onclick=event=>{
+   const notes=section.querySelector('#notes-'+id)
+   notes.hidden=!notes.hidden
+   if(notes.hidden)openNotes.delete(id)
+   else openNotes.add(id)
+   event.currentTarget.setAttribute('aria-expanded',!notes.hidden)
+  }
+  return section
+ })
+ $('#entries').replaceChildren(...flip(sections))
 }
 function show(i){
  active=i
@@ -45,8 +60,8 @@ function render(){
  drawLog()
 }
 $('#lang').onclick=()=>{ko=!ko;render()}
-$('#order').onclick=()=>{asc=!asc;drawLog()}
-$('#expand').onclick=()=>{all=!all;drawLog();if(!all)document.querySelectorAll('details').forEach(d=>d.open=false)}
+$('#order').onclick=()=>{asc=!asc;openChapters.add(asc?chapters[0][0]:chapters.at(-1)[0]);drawLog()}
+$('#expand').onclick=()=>{if(openChapters.size===chapters.length)openChapters.clear();else chapters.forEach(([id])=>openChapters.add(id));drawLog()}
 $('#watch').onclick=()=>{$('#film').showModal();$('video').play().catch(()=>{})}
 $('#close').onclick=()=>$('#film').close()
 $('#film').onclose=()=>$('video').pause()
